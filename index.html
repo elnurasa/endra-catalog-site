@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endra | Handmade Boho Jewelry</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+          <img src="images/endra-logo.png" alt="Endra" class="header-logo" id="headerLogo">
+          <span class="header-brand-name" style="font-family:var(--font-display);font-size:1.4rem;font-weight:500;letter-spacing:0.08em;color:var(--c-charcoal);">Endra</span>
+        </a>
+        <nav class="nav-desktop">
+          <a href="catalog.html" class="nav-link" data-content="navCollection">Collection</a>
+          <a href="about.html" class="nav-link" data-content="navStory">Our Story</a>
+          <a href="custom.html" class="nav-link" data-content="navCustom">Custom Design</a>
+          <a href="contact.html" class="nav-link" data-content="navContact">Contact</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div class="lang-switcher" style="display:flex;gap:4px;">
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="az">AZ</button>
+        </div>
+        <button class="cart-btn" onclick="toggleCart()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <a href="catalog.html" class="nav-link" data-content="navCollection">Collection</a>
+    <a href="about.html" class="nav-link" data-content="navStory">Our Story</a>
+    <a href="custom.html" class="nav-link" data-content="navCustom">Custom Design</a>
+    <a href="contact.html" class="nav-link" data-content="navContact">Contact</a>
+    <div style="display:flex;gap:8px;margin-top:16px;">
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="az">AZ</button>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay"></div>
+  <div class="cart-sidebar">
+    <div class="cart-header">
+      <h3 data-content="cartTitle">Your Cart</h3>
+      <button class="cart-close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cart-body">
+      <div class="cart-empty" data-content="cartEmpty">Your cart is empty</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span data-content="cartTotal">Total</span>
+        <span class="cart-total-price">$0.00</span>
+      </div>
+      <button class="btn-gold" style="width:100%;" data-content="cartCheckout">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg" style="background-image:url('images/hero.jpg');transform:scale(1.1);"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title" data-content="heroTitle" data-html="true">Wear the <em>Story</em> You Carry</h1>
+      <p class="hero-subtitle" data-content="heroSubtitle">Handcrafted jewelry born from ancient traditions, natural gemstones, and the belief that every piece should hold meaning beyond its beauty.</p>
+      <div class="hero-cta">
+        <a href="catalog.html" class="btn-gold" data-content="navCollection">Explore Collection</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span data-content="scrollText">Scroll</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <!-- Featured Collection -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="featured-header reveal">
+        <p class="section-label" data-content="featuredLabel">Curated For You</p>
+        <h2 class="section-title" data-content="featuredTitle" data-html="true">Featured <em>Collection</em></h2>
+        <div class="divider" style="margin:20px auto 0;"></div>
+        <p style="font-family:var(--font-body);font-size:0.9rem;color:var(--c-warm-gray);max-width:500px;margin:16px auto 0;line-height:1.7;" data-content="featuredDesc">Each piece in our curated collection has been chosen for its unique character and the story it carries.</p>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+      <div class="featured-footer reveal">
+        <a href="catalog.html" class="btn-gold-outline" data-content="featuredViewAll">View Full Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="story-section">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-img-wrap reveal">
+          <img src="images/about.jpg" alt="Our Story" id="aboutImage">
+          <div class="story-img-border"></div>
+        </div>
+        <div class="story-text reveal reveal-delay-1">
+          <p class="section-label" data-content="storyLabel">The Beginning</p>
+          <h2 class="section-title" data-content="storyTitle" data-html="true">Our <em>Story</em></h2>
+          <div class="divider"></div>
+          <p data-content="storyDesc">From a small studio in the heart of Sedona, we create jewelry that bridges ancient wisdom and modern elegance.</p>
+          <p>Every piece begins as a sketch inspired by the landscapes around us — the red rocks at sunset, the desert wildflowers, the endless starlit skies. Our artisans then bring these visions to life using time-honored techniques, creating jewelry that is as unique as the person who wears it.</p>
+          <a href="about.html" class="btn-gold btn-sm" style="margin-top:16px;" data-content="storyCta">Read Our Full Story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Design CTA -->
+  <section class="custom-cta" style="background-image:url('images/custom.jpg');" id="customImageWrap">
+    <div class="custom-cta-overlay"></div>
+    <div class="custom-cta-inner reveal">
+      <p class="section-label" data-content="customLabel">Bespoke Creations</p>
+      <h2 class="section-title" data-content="customTitle" data-html="true">Create Your <em>Unique</em> Piece</h2>
+      <p data-content="customDesc">Have a story you want to wear? A memory you want to hold close? We would love to create a custom piece just for you.</p>
+      <a href="custom.html" class="btn-gold" data-content="customCta">Start Your Design</a>
+    </div>
+  </section>
+
+  <!-- Why Choose -->
+  <section class="why-section">
+    <div class="container">
+      <div class="why-header reveal">
+        <p class="section-label" data-content="whyLabel">Our Promise</p>
+        <h2 class="section-title" data-content="whyTitle" data-html="true">Why Choose <em>Endra</em></h2>
+        <div class="divider" style="margin:20px auto 0;"></div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <h3 class="why-card-title" data-content="whyHandcraftedTitle">Handcrafted</h3>
+          <p class="why-card-desc" data-content="whyHandcraftedDesc">Every piece is made by hand in our Sedona studio. No mass production — just skilled hands and passionate hearts.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-1">
+          <div class="why-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h3 class="why-card-title" data-content="whyEthicalTitle">Ethical Stones</h3>
+          <p class="why-card-desc" data-content="whyEthicalDesc">We source our gemstones directly from ethical miners. Every stone has a known origin and a story of responsible stewardship.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <div class="why-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="why-card-title" data-content="whyLastingTitle">Made to Last</h3>
+          <p class="why-card-desc" data-content="whyLastingDesc">Using solid sterling silver, gold plating, and natural gemstones, our pieces are built to become heirlooms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social -->
+  <section class="social-section">
+    <div class="container">
+      <div class="social-header reveal">
+        <p class="section-label" data-content="socialLabel">Stay Connected</p>
+        <h2 class="section-title" data-content="socialTitle">Follow Our Journey</h2>
+        <div class="divider" style="margin:20px auto 0;"></div>
+        <p style="font-family:var(--font-body);font-size:0.9rem;color:var(--c-warm-gray);max-width:500px;margin:16px auto 0;line-height:1.7;" data-content="socialDesc">Join our community for new collections, behind-the-scenes stories, and exclusive offers.</p>
+      </div>
+      <div class="social-grid reveal">
+        <div class="social-img"><img src="images/product-1.jpg" alt="Jewelry"></div>
+        <div class="social-img"><img src="images/product-2.jpg" alt="Jewelry"></div>
+        <div class="social-img"><img src="images/product-3.jpg" alt="Jewelry"></div>
+        <div class="social-img"><img src="images/product-4.jpg" alt="Jewelry"></div>
+      </div>
+      <div style="text-align:center;margin-top:40px;" class="reveal">
+        <a href="contact.html" class="btn-gold-outline" data-content="socialCta">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/endra-logo.png" alt="Endra" class="footer-brand-logo" id="footerLogo">
+          <p data-content="footerText">Handcrafted with love in Sedona, Arizona</p>
+        </div>
+        <div>
+          <h4 class="footer-title" data-content="footerExplore">Explore</h4>
+          <div class="footer-links">
+            <a href="catalog.html" data-content="navCollection">Collection</a>
+            <a href="about.html" data-content="navStory">Our Story</a>
+            <a href="custom.html" data-content="navCustom">Custom Design</a>
+            <a href="contact.html" data-content="navContact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title" data-content="footerSupport">Support</h4>
+          <div class="footer-links">
+            <a href="contact.html#faq" data-content="faqTitle">FAQ</a>
+            <a href="#" data-content="footerPrivacy">Privacy</a>
+            <a href="#" data-content="footerTerms">Terms</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title" data-content="footerContact">Contact</h4>
+          <div class="footer-contact">
+            <p>hello@endra-jewelry.com</p>
+            <p>+1 (555) 234-5678</p>
+            <p data-content="contactStudio">Sedona, Arizona</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-content="footerTagline">Handcrafted boho jewelry made with natural gemstones and ancient wisdom. Each piece tells a story.</p>
+        <a href="admin.html" style="font-family:var(--font-sans);font-size:0.65rem;color:var(--c-stone);" data-content="footerAdmin">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const products = getProducts();
+    const featuredProducts = products.slice(0, 4);
+    document.getElementById('featuredGrid').innerHTML = featuredProducts.map(renderFeaturedCard).join('');
+    const logo = getLogo();
+    document.getElementById('headerLogo').src = logo;
+    document.getElementById('footerLogo').src = logo;
+    const brand = getBrandSettings();
+    document.querySelectorAll('.header-brand-name').forEach(el => {
+      el.textContent = brand.name;
+      el.style.display = brand.showName ? 'inline' : 'none';
+    });
+    const images = getSiteImages();
+    if (images.hero) document.querySelector('.hero-bg').style.backgroundImage = "url('" + images.hero + "')";
+    if (images.about) document.getElementById('aboutImage').src = images.about;
+    if (images.custom) document.getElementById('customImageWrap').style.backgroundImage = "url('" + images.custom + "')";
+  </script>
+</body>
+</html>

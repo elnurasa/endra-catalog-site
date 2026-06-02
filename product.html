@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product - Endra Jewelry</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+          <img src="images/endra-logo.png" alt="Endra" class="header-logo" id="headerLogo">
+          <span class="header-brand-name" style="font-family:var(--font-display);font-size:1.4rem;font-weight:500;letter-spacing:0.08em;color:var(--c-charcoal);">Endra</span>
+        </a>
+        <nav class="nav-desktop">
+          <a href="catalog.html" class="nav-link" data-content="navCollection">Collection</a>
+          <a href="about.html" class="nav-link" data-content="navStory">Our Story</a>
+          <a href="custom.html" class="nav-link" data-content="navCustom">Custom Design</a>
+          <a href="contact.html" class="nav-link" data-content="navContact">Contact</a>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div class="lang-switcher" style="display:flex;gap:4px;">
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="az">AZ</button>
+        </div>
+        <button class="cart-btn" onclick="toggleCart()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu">
+    <a href="catalog.html" class="nav-link" data-content="navCollection">Collection</a>
+    <a href="about.html" class="nav-link" data-content="navStory">Our Story</a>
+    <a href="custom.html" class="nav-link" data-content="navCustom">Custom Design</a>
+    <a href="contact.html" class="nav-link" data-content="navContact">Contact</a>
+    <div style="display:flex;gap:8px;margin-top:16px;">
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="az">AZ</button>
+    </div>
+  </div>
+
+  <div class="cart-overlay"></div>
+  <div class="cart-sidebar">
+    <div class="cart-header"><h3 data-content="cartTitle">Your Cart</h3>
+      <button class="cart-close"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="cart-body"><div class="cart-empty" data-content="cartEmpty">Your cart is empty</div></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span data-content="cartTotal">Total</span><span class="cart-total-price">$0.00</span></div>
+      <button class="btn-gold" style="width:100%;" data-content="cartCheckout">Checkout</button>
+    </div>
+  </div>
+
+  <section class="product-detail" style="padding-top:120px;">
+    <div class="container">
+      <div class="product-detail-grid" id="productDetail"></div>
+    </div>
+  </section>
+
+  <section class="related-section">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:48px;">
+        <p class="section-label" data-content="productRelatedLabel">You May Also Love</p>
+        <h2 class="section-title" data-content="productRelatedTitle">Similar Treasures</h2>
+      </div>
+      <div class="product-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/endra-logo.png" alt="Endra" class="footer-brand-logo" id="footerLogo">
+          <p data-content="footerText">Handcrafted with love in Sedona, Arizona</p>
+        </div>
+        <div>
+          <h4 class="footer-title" data-content="footerExplore">Explore</h4>
+          <div class="footer-links">
+            <a href="catalog.html" data-content="navCollection">Collection</a>
+            <a href="about.html" data-content="navStory">Our Story</a>
+            <a href="custom.html" data-content="navCustom">Custom Design</a>
+            <a href="contact.html" data-content="navContact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title" data-content="footerSupport">Support</h4>
+          <div class="footer-links">
+            <a href="contact.html#faq" data-content="faqTitle">FAQ</a>
+            <a href="#" data-content="footerPrivacy">Privacy</a>
+            <a href="#" data-content="footerTerms">Terms</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title" data-content="footerContact">Contact</h4>
+          <div class="footer-contact">
+            <p>hello@endra-jewelry.com</p>
+            <p>+1 (555) 234-5678</p>
+            <p data-content="contactStudio">Sedona, Arizona</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-content="footerTagline">Handcrafted boho jewelry made with natural gemstones.</p>
+        <a href="admin.html" style="font-family:var(--font-sans);font-size:0.65rem;color:var(--c-stone);" data-content="footerAdmin">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('headerLogo').src = getLogo();
+    document.getElementById('footerLogo').src = getLogo();
+    const brand = getBrandSettings();
+    document.querySelectorAll('.header-brand-name').forEach(el => { el.textContent = brand.name; el.style.display = brand.showName ? 'inline' : 'none'; });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = parseInt(urlParams.get('id'));
+    const products = getProducts();
+    const product = products.find(p => p.id === productId);
+
+    if (!product) {
+      document.getElementById('productDetail').innerHTML = '<p>Product not found. <a href="catalog.html">Back to catalog</a></p>';
+    } else {
+      const statusClass = product.availability === 'in-stock' ? 'badge-instock' : product.availability === 'out-of-stock' ? 'badge-outstock' : 'badge-redesign';
+      const statusKey = product.availability === 'in-stock' ? 'productStatusInstock' : product.availability === 'out-of-stock' ? 'productStatusOutstock' : 'productStatusRedesign';
+
+      document.getElementById('productDetail').innerHTML = `
+        <div class="product-detail-img reveal"><img src="${product.image}" alt="${product.name}"></div>
+        <div class="product-detail-info reveal reveal-delay-1">
+          <div class="breadcrumb">
+            <a href="index.html" data-content="productBreadcrumbHome">Home</a>
+            <span>/</span>
+            <a href="catalog.html" data-content="productBreadcrumbCatalog">Collection</a>
+            <span>/</span>
+            <span>${product.name}</span>
+          </div>
+          <span class="product-card-badge ${statusClass}">${t(statusKey)}</span>
+          <h1 class="product-detail-name">${product.name}</h1>
+          <div class="product-detail-meta"><span class="product-detail-price">$${product.price.toFixed(2)}</span></div>
+          <p class="product-detail-desc">${product.description}</p>
+          <div class="product-detail-box">
+            <h4 data-content="productDetails">Details</h4>
+            <p><strong data-content="productMaterials">Materials:</strong> ${product.material}</p>
+            <p><strong data-content="productSize">Size:</strong> ${product.size}</p>
+            ${product.story ? `<p style="margin-top:8px;font-style:italic;">${product.story}</p>` : ''}
+          </div>
+          <div class="product-detail-box">
+            <h4 data-content="productGuaranteeTitle">Quality Guarantee</h4>
+            <p data-content="productGuaranteeDesc">Each piece comes with a certificate of authenticity and our lifetime craftsmanship guarantee. Free resizing within 30 days.</p>
+          </div>
+          <div class="product-detail-actions">
+            <a href="contact.html" class="btn-gold" data-content="productContactBtn">Contact to Order</a>
+            <a href="custom.html" class="btn-gold-outline" data-content="productCustomizeBtn">Customize This Design</a>
+          </div>
+        </div>`;
+
+      const related = products.filter(p => p.id !== product.id && p.category === product.category).slice(0, 3);
+      document.getElementById('relatedGrid').innerHTML = (related.length ? related : products.filter(p => p.id !== product.id).slice(0, 3)).map(renderProductCard).join('');
+      applyContent();
+    }
+  </script>
+</body>
+</html>

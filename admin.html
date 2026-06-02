@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Endra Jewelry</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginScreen" class="admin-login">
+    <div class="admin-login-box">
+      <img src="images/endra-logo.png" alt="Endra" id="loginLogo" style="height:60px;margin:0 auto 24px;display:block;object-fit:contain;">
+      <h2>Admin Panel</h2>
+      <p>Enter your password to access the dashboard.</p>
+      <form id="loginForm">
+        <input type="password" id="passwordInput" placeholder="Enter password" required autofocus>
+        <button type="submit" class="btn-gold" style="width:100%;">Access Dashboard</button>
+      </form>
+      <p style="font-family:var(--font-sans);font-size:0.65rem;color:var(--c-stone);margin-top:16px;">Default: <strong>admin123</strong></p>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="admin-dashboard hidden">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <img src="images/endra-logo.png" alt="Endra" id="sidebarLogo">
+        <span>Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <button class="admin-nav-item active" data-section="dash" onclick="showSection('dash')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span data-nav="dashboard">Dashboard</span>
+        </button>
+        <button class="admin-nav-item" data-section="products" onclick="showSection('products')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span data-nav="products">Products</span>
+        </button>
+        <button class="admin-nav-item" data-section="brand" onclick="showSection('brand')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          <span data-nav="brand">Brand &amp; Logo</span>
+        </button>
+        <button class="admin-nav-item" data-section="images" onclick="showSection('images')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span data-nav="images">Images</span>
+        </button>
+        <button class="admin-nav-item" data-section="content" onclick="showSection('content')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span data-nav="content">Content</span>
+        </button>
+        <button class="admin-nav-item" data-section="inquiries" onclick="showSection('inquiries')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <span data-nav="inquiries">Inquiries</span>
+        </button>
+        <button class="admin-nav-item" data-section="advanced" onclick="showSection('advanced')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span data-nav="advanced">Advanced</span>
+        </button>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <button class="admin-nav-item" onclick="logout()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span data-nav="logout">Logout</span>
+        </button>
+        <a href="index.html" class="admin-nav-item" style="text-decoration:none;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span data-nav="viewsite">View Website</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div id="alertBox" class="admin-alert hidden"></div>
+      <div class="admin-page-header">
+        <h1 id="sectionTitle">Dashboard</h1>
+        <span style="font-family:var(--font-sans);font-size:0.7rem;color:var(--c-stone);">Administrator</span>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="sec-dash" class="admin-section">
+        <div class="stat-grid">
+          <div class="stat-card"><h4 id="statProducts">0</h4><p>Products</p></div>
+          <div class="stat-card"><h4 id="statStock">0</h4><p>In Stock</p></div>
+          <div class="stat-card"><h4 id="statInquiries">0</h4><p>Inquiries</p></div>
+          <div class="stat-card"><h4 id="statCustom">0</h4><p>Custom Requests</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;">
+          <div class="admin-card">
+            <h3>Quick Info</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-body);font-size:0.85rem;color:var(--c-warm-gray);">
+              <p><strong style="color:var(--c-charcoal);">Brand:</strong> <span id="quickBrandName">Endra</span></p>
+              <p><strong style="color:var(--c-charcoal);">Products:</strong> <span id="quickProducts">0</span> items</p>
+              <p><strong style="color:var(--c-charcoal);">Email:</strong> hello@endra-jewelry.com</p>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h3>Shortcuts</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button onclick="showSection('products')" class="admin-btn admin-btn-light" style="justify-content:flex-start;">Manage Products</button>
+              <button onclick="showSection('brand')" class="admin-btn admin-btn-light" style="justify-content:flex-start;">Brand &amp; Logo</button>
+              <button onclick="showSection('images')" class="admin-btn admin-btn-light" style="justify-content:flex-start;">Edit Images</button>
+              <button onclick="showSection('content')" class="admin-btn admin-btn-light" style="justify-content:flex-start;">Edit Content</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div id="sec-products" class="admin-section hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <h3>All Products</h3>
+          <button class="admin-btn admin-btn-gold" onclick="openProductModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Product
+          </button>
+        </div>
+        <div class="admin-card" style="padding:0;overflow:hidden;">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="productsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRAND -->
+      <div id="sec-brand" class="admin-section hidden">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <div class="admin-card">
+            <h3>Logo</h3>
+            <p style="font-family:var(--font-sans);font-size:0.65rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--c-stone);margin-bottom:12px;">Current Logo</p>
+            <img id="brandLogoPreview" src="images/endra-logo.png" alt="Logo" style="height:80px;object-fit:contain;margin-bottom:16px;border:1px solid var(--c-sand);border-radius:10px;padding:8px;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <label style="font-family:var(--font-sans);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--c-stone);">Upload New Logo</label>
+              <input type="file" accept="image/*" id="logoUpload" onchange="handleLogoUpload(this)" style="font-family:var(--font-sans);font-size:0.8rem;">
+              <button class="admin-btn admin-btn-light" onclick="resetLogo()" style="align-self:flex-start;">Reset to Default</button>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h3>Brand Identity</h3>
+            <div class="admin-form-group">
+              <label>Brand Name</label>
+              <input type="text" id="brandNameInput" value="Endra" class="admin-form-input">
+            </div>
+            <div class="admin-form-group">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="showBrandName" checked style="width:auto;">
+                Show brand name next to logo
+              </label>
+            </div>
+            <div class="admin-form-group">
+              <label>Website Title</label>
+              <input type="text" id="websiteTitle" value="Endra | Handmade Boho Jewelry" class="admin-form-input">
+            </div>
+            <div class="admin-form-group">
+              <label>Slogan</label>
+              <input type="text" id="slogan" value="Hand made with soul" class="admin-form-input">
+            </div>
+            <div class="admin-form-group">
+              <label>Theme Color</label>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <input type="color" id="themeColor" value="#B8935F" style="width:50px;height:36px;border:none;border-radius:8px;cursor:pointer;">
+                <span id="themeColorVal" style="font-family:var(--font-sans);font-size:0.8rem;color:var(--c-stone);">#B8935F</span>
+              </div>
+            </div>
+            <button class="admin-btn admin-btn-gold" onclick="saveBrand()">Save Brand Settings</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMAGES -->
+      <div id="sec-images" class="admin-section hidden">
+        <p style="font-family:var(--font-body);font-size:0.85rem;color:var(--c-warm-gray);margin-bottom:24px;">Upload and manage the images used across your website.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+          <div class="admin-card">
+            <p style="font-family:var(--font-sans);font-size:0.65rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--c-gold);margin-bottom:4px;">Hero Image</p>
+            <p style="font-family:var(--font-body);font-size:0.75rem;color:var(--c-stone);margin-bottom:12px;">Full-screen background on homepage</p>
+            <div style="aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--c-cream-light);margin-bottom:12px;"><img id="previewHero" src="images/hero.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+            <input type="file" accept="image/*" onchange="handleSiteImage(this, 'hero')" style="font-family:var(--font-sans);font-size:0.8rem;width:100%;">
+          </div>
+          <div class="admin-card">
+            <p style="font-family:var(--font-sans);font-size:0.65rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--c-gold);margin-bottom:4px;">About Image</p>
+            <p style="font-family:var(--font-body);font-size:0.75rem;color:var(--c-stone);margin-bottom:12px;">Photo on Our Story page</p>
+            <div style="aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--c-cream-light);margin-bottom:12px;"><img id="previewAbout" src="images/about.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+            <input type="file" accept="image/*" onchange="handleSiteImage(this, 'about')" style="font-family:var(--font-sans);font-size:0.8rem;width:100%;">
+          </div>
+          <div class="admin-card">
+            <p style="font-family:var(--font-sans);font-size:0.65rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--c-gold);margin-bottom:4px;">Custom Design Image</p>
+            <p style="font-family:var(--font-body);font-size:0.75rem;color:var(--c-stone);margin-bottom:12px;">Background on Custom Design page</p>
+            <div style="aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--c-cream-light);margin-bottom:12px;"><img id="previewCustom" src="images/custom.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+            <input type="file" accept="image/*" onchange="handleSiteImage(this, 'custom')" style="font-family:var(--font-sans);font-size:0.8rem;width:100%;">
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div id="sec-content" class="admin-section hidden">
+        <div class="admin-lang-tabs">
+          <button class="admin-lang-tab active" onclick="setContentLang('en', this)">English</button>
+          <button class="admin-lang-tab" onclick="setContentLang('ru', this)">Russian</button>
+          <button class="admin-lang-tab" onclick="setContentLang('az', this)">Azerbaijani</button>
+          <span id="contentSaved" class="admin-save-indicator hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Saved
+          </span>
+        </div>
+        <p style="font-family:var(--font-body);font-size:0.85rem;color:var(--c-warm-gray);margin-bottom:20px;">Edit all website text for the selected language. Use &lt;em&gt;text&lt;/em&gt; for italic emphasis.</p>
+        <div id="contentEditor"></div>
+        <div style="display:flex;gap:16px;margin-top:24px;">
+          <button class="admin-btn admin-btn-gold" onclick="saveContentEditor()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Save <span id="saveLangLabel">English</span> Content
+          </button>
+          <button class="admin-btn admin-btn-light" onclick="resetContentEditor()">Reset Changes</button>
+        </div>
+      </div>
+
+      <!-- INQUIRIES -->
+      <div id="sec-inquiries" class="admin-section hidden">
+        <div style="display:flex;gap:8px;margin-bottom:24px;">
+          <button class="filter-btn active" onclick="showInquiryTab('contact', this)">Contact</button>
+          <button class="filter-btn" onclick="showInquiryTab('custom', this)">Custom Design</button>
+        </div>
+        <div class="admin-card" style="padding:0;overflow:hidden;" id="inquiriesWrap">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead id="inquiryHead"></thead>
+              <tbody id="inquiryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADVANCED -->
+      <div id="sec-advanced" class="admin-section hidden">
+        <div class="admin-card" style="max-width:600px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <h3>Advanced Settings</h3>
+          </div>
+          <p style="font-family:var(--font-body);font-size:0.85rem;color:var(--c-warm-gray);margin-bottom:24px;">These actions affect your entire website data. Use with caution.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button class="admin-btn admin-btn-red" onclick="resetAllData()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+              Reset All Data
+            </button>
+            <button class="admin-btn admin-btn-light" onclick="exportData()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Data
+            </button>
+            <label class="admin-btn admin-btn-light" style="cursor:pointer;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Import Data
+              <input type="file" accept=".json" class="hidden" onchange="importData(this)">
+            </label>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="admin-modal-overlay">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 id="modalTitle">Add Product</h3>
+        <button class="cart-close" onclick="closeProductModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="admin-modal-body">
+        <form id="productForm" onsubmit="saveProduct(event)">
+          <input type="hidden" id="productId">
+          <div class="admin-form-group">
+            <label>Product Image</label>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+              <img id="productImgPreview" src="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--c-sand);display:none;">
+              <div style="flex:1;">
+                <input type="file" accept="image/*" id="productImgUpload" onchange="handleProductImage(this)" style="font-family:var(--font-sans);font-size:0.8rem;width:100%;">
+              </div>
+            </div>
+            <input type="text" id="productImageUrl" class="admin-form-input" placeholder="https://... or images/...">
+          </div>
+          <div class="admin-grid-2">
+            <div class="admin-form-group">
+              <label>Name *</label>
+              <input type="text" id="productName" class="admin-form-input" required>
+            </div>
+            <div class="admin-form-group">
+              <label>Price *</label>
+              <input type="number" id="productPrice" class="admin-form-input" required min="0" step="0.01">
+            </div>
+          </div>
+          <div class="admin-grid-2">
+            <div class="admin-form-group">
+              <label>Category *</label>
+              <select id="productCategory" class="admin-form-input" required>
+                <option value="rings">Rings</option>
+                <option value="bracelets">Bracelets</option>
+                <option value="earrings">Earrings</option>
+                <option value="necklaces">Necklaces</option>
+                <option value="anklets">Anklets</option>
+                <option value="pendants">Pendants</option>
+                <option value="sets">Sets</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="admin-form-group">
+              <label>Availability *</label>
+              <select id="productAvailability" class="admin-form-input" required>
+                <option value="in-stock">In Stock</option>
+                <option value="out-of-stock">Out of Stock</option>
+                <option value="redesign">Can Be Redesigned</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-form-group">
+            <label>Materials</label>
+            <input type="text" id="productMaterial" class="admin-form-input">
+          </div>
+          <div class="admin-form-group">
+            <label>Size</label>
+            <input type="text" id="productSize" class="admin-form-input">
+          </div>
+          <div class="admin-form-group">
+            <label>Short Story</label>
+            <textarea id="productStory" class="admin-form-input" rows="2"></textarea>
+          </div>
+          <div class="admin-form-group">
+            <label>Full Description</label>
+            <textarea id="productDescription" class="admin-form-input" rows="3"></textarea>
+          </div>
+          <div class="admin-form-group">
+            <label>Technical Details</label>
+            <textarea id="productDetails" class="admin-form-input" rows="2"></textarea>
+          </div>
+          <div style="display:flex;gap:12px;">
+            <button type="submit" class="admin-btn admin-btn-gold">Save Product</button>
+            <button type="button" class="admin-btn admin-btn-light" onclick="closeProductModal()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    // ─── Admin Logic ───
+    const ADMIN_PASSWORD = 'admin123';
+    let editingProductId = null;
+    let currentContentLang = 'en';
+
+    const loginScreen = document.getElementById('loginScreen');
+    const dashboard = document.getElementById('dashboard');
+
+    if (localStorage.getItem('endra_admin_loggedin') === '1') {
+      loginScreen.classList.add('hidden');
+      dashboard.classList.remove('hidden');
+      refreshDashboard();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (document.getElementById('passwordInput').value === ADMIN_PASSWORD) {
+        localStorage.setItem('endra_admin_loggedin', '1');
+        loginScreen.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        refreshDashboard();
+        showAlert('Welcome to Admin Panel');
+      } else { showAlert('Incorrect password'); }
+    });
+
+    function logout() { localStorage.removeItem('endra_admin_loggedin'); location.reload(); }
+
+    function showAlert(msg) {
+      const box = document.getElementById('alertBox');
+      box.textContent = msg; box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 4000);
+    }
+
+    // Section titles map (uses content keys so they translate)
+    const SECTION_CONTENT_KEYS = {
+      dash: 'adminNavDashboard', products: 'adminNavProducts', brand: 'adminNavBrand',
+      images: 'adminNavImages', content: 'adminNavContent', inquiries: 'adminNavInquiries', advanced: 'adminNavAdvanced'
+    };
+
+    function showSection(id) {
+      document.querySelectorAll('.admin-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('sec-' + id).classList.remove('hidden');
+      document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+      document.querySelector('[data-section="' + id + '"]').classList.add('active');
+      // Translate section title
+      document.getElementById('sectionTitle').textContent = t(SECTION_CONTENT_KEYS[id]);
+      if (id === 'dash') refreshDashboard();
+      if (id === 'products') renderProducts();
+      if (id === 'brand') refreshBrand();
+      if (id === 'images') refreshImages();
+      if (id === 'content') renderContentEditor();
+      if (id === 'inquiries') renderInquiries('contact');
+    }
+
+    function refreshDashboard() {
+      const products = getProducts();
+      document.getElementById('statProducts').textContent = products.length;
+      document.getElementById('statStock').textContent = products.filter(p => p.availability === 'in-stock').length;
+      document.getElementById('statInquiries').textContent = getInquiries().length;
+      document.getElementById('statCustom').textContent = getCustomRequests().length;
+      document.getElementById('quickProducts').textContent = products.length;
+      const brand = getBrandSettings();
+      document.getElementById('quickBrandName').textContent = brand.name;
+    }
+
+    // ─── Products ───
+    function renderProducts() {
+      const products = getProducts();
+      document.getElementById('productsTable').innerHTML = products.map(p => {
+        const statusClass = p.availability === 'in-stock' ? 'badge-instock' : p.availability === 'out-of-stock' ? 'badge-outstock' : 'badge-redesign';
+        return `<tr><td><img src="${p.image}" class="product-thumb"></td><td>${p.name}</td><td style="font-family:var(--font-sans);font-size:0.7rem;color:var(--c-stone);text-transform:uppercase;">${p.category}</td><td style="font-family:var(--font-display);color:var(--c-gold);">$${p.price.toFixed(2)}</td><td><span class="product-card-badge ${statusClass}">${p.availability}</span></td><td><button class="admin-icon-btn admin-icon-btn-edit" onclick="editProduct(${p.id})"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="admin-icon-btn admin-icon-btn-del" onclick="deleteProduct(${p.id})"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button></td></tr>`;
+      }).join('');
+    }
+    function openProductModal() { editingProductId = null; document.getElementById('modalTitle').textContent = 'Add Product'; document.getElementById('productForm').reset(); document.getElementById('productImgPreview').style.display = 'none'; document.getElementById('productImageUrl').value = ''; document.getElementById('productModal').classList.add('open'); }
+    function closeProductModal() { document.getElementById('productModal').classList.remove('open'); }
+    function editProduct(id) {
+      const products = getProducts(); const p = products.find(x => x.id === id); if (!p) return;
+      editingProductId = id; document.getElementById('modalTitle').textContent = 'Edit Product';
+      document.getElementById('productName').value = p.name; document.getElementById('productPrice').value = p.price;
+      document.getElementById('productCategory').value = p.category; document.getElementById('productAvailability').value = p.availability;
+      document.getElementById('productMaterial').value = p.material || ''; document.getElementById('productSize').value = p.size || '';
+      document.getElementById('productStory').value = p.story || ''; document.getElementById('productDescription').value = p.description || '';
+      document.getElementById('productDetails').value = p.details || ''; document.getElementById('productImageUrl').value = p.image;
+      if (p.image) { document.getElementById('productImgPreview').src = p.image; document.getElementById('productImgPreview').style.display = 'block'; }
+      document.getElementById('productModal').classList.add('open');
+    }
+    function saveProduct(e) {
+      e.preventDefault(); const products = getProducts();
+      const data = { id: editingProductId || Date.now(), name: document.getElementById('productName').value, price: parseFloat(document.getElementById('productPrice').value), category: document.getElementById('productCategory').value, availability: document.getElementById('productAvailability').value, material: document.getElementById('productMaterial').value, size: document.getElementById('productSize').value, story: document.getElementById('productStory').value, description: document.getElementById('productDescription').value, details: document.getElementById('productDetails').value, image: document.getElementById('productImageUrl').value || 'images/product-1.jpg' };
+      const idx = products.findIndex(p => p.id === data.id);
+      if (idx >= 0) products[idx] = data; else products.push(data);
+      saveProducts(products); closeProductModal(); renderProducts(); showAlert('Product saved');
+    }
+    function deleteProduct(id) { if (!confirm('Delete this product?')) return; saveProducts(getProducts().filter(p => p.id !== id)); renderProducts(); showAlert('Product deleted'); }
+    function handleProductImage(input) { const file = input.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = e => { document.getElementById('productImageUrl').value = e.target.result; document.getElementById('productImgPreview').src = e.target.result; document.getElementById('productImgPreview').style.display = 'block'; }; reader.readAsDataURL(file); }
+
+    // ─── Brand ───
+    function refreshBrand() {
+      document.getElementById('brandLogoPreview').src = getLogo();
+      const brand = getBrandSettings();
+      document.getElementById('brandNameInput').value = brand.name;
+      document.getElementById('showBrandName').checked = brand.showName;
+    }
+    function handleLogoUpload(input) { const file = input.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = e => { saveLogo(e.target.result); document.getElementById('brandLogoPreview').src = e.target.result; showAlert('Logo updated'); }; reader.readAsDataURL(file); }
+    function resetLogo() { localStorage.removeItem('endra_logo'); document.getElementById('brandLogoPreview').src = 'images/endra-logo.png'; showAlert('Logo reset'); }
+    function saveBrand() { saveBrandSettings({ name: document.getElementById('brandNameInput').value, showName: document.getElementById('showBrandName').checked }); showAlert('Brand settings saved'); }
+
+    // ─── Images ───
+    function refreshImages() { const images = getSiteImages(); if (images.hero) document.getElementById('previewHero').src = images.hero; if (images.about) document.getElementById('previewAbout').src = images.about; if (images.custom) document.getElementById('previewCustom').src = images.custom; }
+    function handleSiteImage(input, key) { const file = input.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = e => { saveSiteImage(key, e.target.result); document.getElementById('preview' + key.charAt(0).toUpperCase() + key.slice(1)).src = e.target.result; showAlert(key + ' image updated'); }; reader.readAsDataURL(file); }
+
+    // ─── Content Editor (60+ fields) ───
+    const EDITOR_SECTIONS = [
+      { title: 'Navigation', fields: [
+        { key: 'navCollection', label: 'Collection' }, { key: 'navStory', label: 'Our Story' },
+        { key: 'navCustom', label: 'Custom Design' }, { key: 'navContact', label: 'Contact' }
+      ]},
+      { title: 'Hero Section', fields: [
+        { key: 'heroTitle', label: 'Hero Title' }, { key: 'heroSubtitle', label: 'Hero Subtitle' },
+        { key: 'scrollText', label: 'Scroll Text' }
+      ]},
+      { title: 'Featured Collection', fields: [
+        { key: 'featuredLabel', label: 'Section Label' }, { key: 'featuredTitle', label: 'Section Title' },
+        { key: 'featuredDesc', label: 'Description' }, { key: 'featuredViewAll', label: 'View All Button' }
+      ]},
+      { title: 'Story Section', fields: [
+        { key: 'storyLabel', label: 'Section Label' }, { key: 'storyTitle', label: 'Section Title' },
+        { key: 'storyDesc', label: 'Description' }, { key: 'storyCta', label: 'CTA Button' }
+      ]},
+      { title: 'Custom Design CTA', fields: [
+        { key: 'customLabel', label: 'Section Label' }, { key: 'customTitle', label: 'Section Title' },
+        { key: 'customDesc', label: 'Description' }, { key: 'customCta', label: 'CTA Button' }
+      ]},
+      { title: 'Why Choose Endra', fields: [
+        { key: 'whyLabel', label: 'Section Label' }, { key: 'whyTitle', label: 'Section Title' },
+        { key: 'whyDesc', label: 'Description' }, { key: 'whyHandcraftedTitle', label: 'Handcrafted Title' },
+        { key: 'whyHandcraftedDesc', label: 'Handcrafted Desc' }, { key: 'whyEthicalTitle', label: 'Ethical Title' },
+        { key: 'whyEthicalDesc', label: 'Ethical Desc' }, { key: 'whyLastingTitle', label: 'Made to Last Title' },
+        { key: 'whyLastingDesc', label: 'Made to Last Desc' }
+      ]},
+      { title: 'Catalog Page', fields: [
+        { key: 'catalogLabel', label: 'Page Label' }, { key: 'catalogTitle', label: 'Page Title' },
+        { key: 'catalogDesc', label: 'Description' }, { key: 'catalogFilter', label: 'Filter Label' },
+        { key: 'catalogAll', label: 'All Filter' }, { key: 'catalogCtaTitle', label: 'CTA Title' },
+        { key: 'catalogCtaDesc', label: 'CTA Description' }, { key: 'catalogCtaBtn', label: 'CTA Button' }
+      ]},
+      { title: 'Product Detail', fields: [
+        { key: 'productBreadcrumbHome', label: 'Breadcrumb Home' }, { key: 'productBreadcrumbCatalog', label: 'Breadcrumb Catalog' },
+        { key: 'productStatusInstock', label: 'In Stock' }, { key: 'productStatusOutstock', label: 'Out of Stock' },
+        { key: 'productStatusRedesign', label: 'Can Be Redesigned' }, { key: 'productDetails', label: 'Details Title' },
+        { key: 'productMaterials', label: 'Materials Label' }, { key: 'productSize', label: 'Size Label' },
+        { key: 'productGuaranteeTitle', label: 'Guarantee Title' }, { key: 'productGuaranteeDesc', label: 'Guarantee Desc' },
+        { key: 'productContactBtn', label: 'Contact Button' }, { key: 'productCustomizeBtn', label: 'Customize Button' },
+        { key: 'productRelatedLabel', label: 'Related Label' }, { key: 'productRelatedTitle', label: 'Related Title' },
+        { key: 'productViewdetails', label: 'View Details' }
+      ]},
+      { title: 'Custom Design Page', fields: [
+        { key: 'customPageLabel', label: 'Page Label' }, { key: 'customPageTitle', label: 'Page Title' },
+        { key: 'customPageSubtitle', label: 'Subtitle' }, { key: 'customStepsLabel', label: 'Steps Label' },
+        { key: 'customStepsTitle', label: 'Steps Title' }, { key: 'customStep1Title', label: 'Step 1 Title' },
+        { key: 'customStep1Desc', label: 'Step 1 Desc' }, { key: 'customStep2Title', label: 'Step 2 Title' },
+        { key: 'customStep2Desc', label: 'Step 2 Desc' }, { key: 'customStep3Title', label: 'Step 3 Title' },
+        { key: 'customStep3Desc', label: 'Step 3 Desc' }, { key: 'customStep4Title', label: 'Step 4 Title' },
+        { key: 'customStep4Desc', label: 'Step 4 Desc' }, { key: 'customFormLabel', label: 'Form Label' },
+        { key: 'customFormTitle', label: 'Form Title' }, { key: 'customFormDesc', label: 'Form Desc' },
+        { key: 'customFormName', label: 'Name Field' }, { key: 'customFormEmail', label: 'Email Field' },
+        { key: 'customFormPhone', label: 'Phone Field' }, { key: 'customFormType', label: 'Type Field' },
+        { key: 'customFormStory', label: 'Story Field' }, { key: 'customFormStyle', label: 'Style Field' },
+        { key: 'customFormBudget', label: 'Budget Field' }, { key: 'customFormNotes', label: 'Notes Field' },
+        { key: 'customFormSubmit', label: 'Submit Button' }, { key: 'customFormNoblig', label: 'No Obligation Text' },
+        { key: 'customThanksTitle', label: 'Thanks Title' }, { key: 'customThanksDesc', label: 'Thanks Desc' }
+      ]},
+      { title: 'About Page', fields: [
+        { key: 'sinceText', label: 'Since Text' }, { key: 'aboutTitle', label: 'Page Title' },
+        { key: 'aboutSubtitle', label: 'Subtitle' }, { key: 'aboutBeginningLabel', label: 'Beginning Label' },
+        { key: 'aboutBeginningTitle', label: 'Beginning Title' }, { key: 'aboutBeginningDesc', label: 'Beginning Desc' },
+        { key: 'aboutValuesLabel', label: 'Values Label' }, { key: 'aboutValuesTitle', label: 'Values Title' },
+        { key: 'aboutIntentionTitle', label: 'Intention Title' }, { key: 'aboutIntentionDesc', label: 'Intention Desc' },
+        { key: 'aboutEarthTitle', label: 'Earth Title' }, { key: 'aboutEarthDesc', label: 'Earth Desc' },
+        { key: 'aboutCommunityTitle', label: 'Community Title' }, { key: 'aboutCommunityDesc', label: 'Community Desc' },
+        { key: 'aboutProcessLabel', label: 'Process Label' }, { key: 'aboutProcessTitle', label: 'Process Title' },
+        { key: 'aboutStep1Title', label: 'Step 1 Title' }, { key: 'aboutStep1Desc', label: 'Step 1 Desc' },
+        { key: 'aboutStep2Title', label: 'Step 2 Title' }, { key: 'aboutStep2Desc', label: 'Step 2 Desc' },
+        { key: 'aboutStep3Title', label: 'Step 3 Title' }, { key: 'aboutStep3Desc', label: 'Step 3 Desc' },
+        { key: 'aboutStep4Title', label: 'Step 4 Title' }, { key: 'aboutStep4Desc', label: 'Step 4 Desc' },
+        { key: 'aboutCtaLabel', label: 'CTA Label' }, { key: 'aboutCtaTitle', label: 'CTA Title' },
+        { key: 'aboutCtaBtn1', label: 'CTA Button 1' }, { key: 'aboutCtaBtn2', label: 'CTA Button 2' }
+      ]},
+      { title: 'Contact Page', fields: [
+        { key: 'contactLabel', label: 'Page Label' }, { key: 'contactTitle', label: 'Page Title' },
+        { key: 'contactDesc', label: 'Description' }, { key: 'contactConnectTitle', label: 'Connect Title' },
+        { key: 'contactConnectDesc', label: 'Connect Desc' }, { key: 'contactEmailLabel', label: 'Email Label' },
+        { key: 'contactPhoneLabel', label: 'Phone Label' }, { key: 'contactAddressLabel', label: 'Address Label' },
+        { key: 'contactStudio', label: 'Studio Text' }, { key: 'contactAppt', label: 'Appointment Text' },
+        { key: 'contactGiftTitle', label: 'Gift Title' }, { key: 'contactGiftDesc', label: 'Gift Desc' },
+        { key: 'contactFormName', label: 'Name Field' }, { key: 'contactFormEmail', label: 'Email Field' },
+        { key: 'contactFormSubject', label: 'Subject Field' }, { key: 'contactFormMessage', label: 'Message Field' },
+        { key: 'contactFormSubmit', label: 'Submit Button' }, { key: 'contactFormRespond', label: 'Respond Text' },
+        { key: 'contactThanksTitle', label: 'Thanks Title' }, { key: 'contactThanksDesc', label: 'Thanks Desc' }
+      ]},
+      { title: 'FAQ', fields: [
+        { key: 'faqLabel', label: 'FAQ Label' }, { key: 'faqTitle', label: 'FAQ Title' },
+        { key: 'faqShippingQ', label: 'Shipping Question' }, { key: 'faqShippingA', label: 'Shipping Answer' },
+        { key: 'faqResizingQ', label: 'Resizing Question' }, { key: 'faqResizingA', label: 'Resizing Answer' },
+        { key: 'faqReturnsQ', label: 'Returns Question' }, { key: 'faqReturnsA', label: 'Returns Answer' },
+        { key: 'faqGemstonesQ', label: 'Gemstones Question' }, { key: 'faqGemstonesA', label: 'Gemstones Answer' },
+        { key: 'faqCareQ', label: 'Care Question' }, { key: 'faqCareA', label: 'Care Answer' }
+      ]},
+      { title: 'Social Section', fields: [
+        { key: 'socialLabel', label: 'Section Label' }, { key: 'socialTitle', label: 'Section Title' },
+        { key: 'socialDesc', label: 'Description' }, { key: 'socialCta', label: 'CTA Button' }
+      ]},
+      { title: 'Footer', fields: [
+        { key: 'footerTagline', label: 'Tagline' }, { key: 'footerText', label: 'Footer Text' },
+        { key: 'footerExplore', label: 'Explore Title' }, { key: 'footerSupport', label: 'Support Title' },
+        { key: 'footerContact', label: 'Contact Title' }, { key: 'footerAdmin', label: 'Admin Link' },
+        { key: 'footerPrivacy', label: 'Privacy Link' }, { key: 'footerTerms', label: 'Terms Link' }
+      ]},
+      { title: 'Cart', fields: [
+        { key: 'cartTitle', label: 'Cart Title' }, { key: 'cartEmpty', label: 'Empty Text' },
+        { key: 'cartTotal', label: 'Total Label' }, { key: 'cartCheckout', label: 'Checkout Button' }
+      ]},
+      { title: 'Admin Panel', fields: [
+        { key: 'adminNavDashboard', label: 'Dashboard' }, { key: 'adminNavProducts', label: 'Products' },
+        { key: 'adminNavBrand', label: 'Brand & Logo' }, { key: 'adminNavImages', label: 'Images' },
+        { key: 'adminNavContent', label: 'Content' }, { key: 'adminNavInquiries', label: 'Inquiries' },
+        { key: 'adminNavAdvanced', label: 'Advanced' }, { key: 'adminLogout', label: 'Logout' },
+        { key: 'adminViewsite', label: 'View Website' }, { key: 'adminTitle', label: 'Admin Title' },
+        { key: 'adminLoginDesc', label: 'Login Description' }, { key: 'adminLoginBtn', label: 'Login Button' }
+      ]}
+    ];
+
+    function renderContentEditor() {
+      const content = getContent(currentContentLang);
+      const container = document.getElementById('contentEditor');
+      container.innerHTML = EDITOR_SECTIONS.map(sec => `
+        <div class="admin-section-card">
+          <h4>${sec.title}</h4>
+          ${sec.fields.map(f => `
+            <div class="admin-form-group">
+              <label>${f.label}</label>
+              <textarea id="ce_${f.key}" rows="${f.key.includes('Desc') || f.key.includes('desc') || f.key.includes('Text') || f.key.includes('Answer') ? 3 : 2}" class="admin-form-input">${content[f.key] || ''}</textarea>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+      const labels = { en: 'English', ru: 'Russian', az: 'Azerbaijani' };
+      document.getElementById('saveLangLabel').textContent = labels[currentContentLang];
+    }
+
+    function setContentLang(lang, btn) {
+      currentContentLang = lang;
+      document.querySelectorAll('.admin-lang-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderContentEditor();
+    }
+
+    function saveContentEditor() {
+      const content = {};
+      EDITOR_SECTIONS.forEach(sec => { sec.fields.forEach(f => { content[f.key] = document.getElementById('ce_' + f.key).value; }); });
+      saveContent(currentContentLang, content);
+      document.getElementById('contentSaved').classList.remove('hidden');
+      setTimeout(() => document.getElementById('contentSaved').classList.add('hidden'), 3000);
+      showAlert('Content saved for ' + currentContentLang);
+    }
+
+    function resetContentEditor() { renderContentEditor(); showAlert('Changes reset'); }
+
+    // ─── Inquiries ───
+    function renderInquiries(tab) {
+      const thead = document.getElementById('inquiryHead');
+      const tbody = document.getElementById('inquiryBody');
+      if (tab === 'contact') {
+        const inquiries = getInquiries();
+        thead.innerHTML = '<tr><th>Date</th><th>Name</th><th>Email</th><th>Subject</th><th>Message</th></tr>';
+        if (inquiries.length === 0) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--c-stone);padding:32px;">No submissions yet</td></tr>'; }
+        else { tbody.innerHTML = inquiries.slice().reverse().map(i => `<tr><td style="font-family:var(--font-sans);font-size:0.75rem;color:var(--c-stone);">${new Date(i.date).toLocaleDateString()}</td><td>${i.name}</td><td style="font-size:0.8rem;color:var(--c-stone);">${i.email}</td><td style="font-size:0.8rem;">${i.subject || '-'}</td><td style="font-size:0.8rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;">${i.message}</td></tr>`).join(''); }
+      } else {
+        const reqs = getCustomRequests();
+        thead.innerHTML = '<tr><th>Date</th><th>Name</th><th>Type</th><th>Budget</th><th>Story</th></tr>';
+        if (reqs.length === 0) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--c-stone);padding:32px;">No submissions yet</td></tr>'; }
+        else { tbody.innerHTML = reqs.slice().reverse().map(i => `<tr><td style="font-family:var(--font-sans);font-size:0.75rem;color:var(--c-stone);">${new Date(i.date).toLocaleDateString()}</td><td>${i.name}</td><td style="font-size:0.8rem;color:var(--c-stone);text-transform:uppercase;">${i.accessory_type}</td><td style="font-size:0.8rem;">${i.budget || '-'}</td><td style="font-size:0.8rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;">${i.story}</td></tr>`).join(''); }
+      }
+    }
+    function showInquiryTab(tab, btn) { document.querySelectorAll('#sec-inquiries .filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderInquiries(tab); }
+
+    // ─── Advanced ───
+    function resetAllData() {
+      if (!confirm('Reset ALL data to defaults? This cannot be undone.')) return;
+      ['endra_products','endra_content_en','endra_content_ru','endra_content_az','endra_logo','endra_images','endra_inquiries','endra_custom_requests','endra_brand'].forEach(k => localStorage.removeItem(k));
+      showAlert('All data reset'); refreshDashboard(); refreshBrand(); refreshImages();
+    }
+    function exportData() {
+      const data = { products: getProducts(), content_en: getContent('en'), content_ru: getContent('ru'), content_az: getContent('az'), logo: localStorage.getItem('endra_logo'), images: getSiteImages(), inquiries: getInquiries(), customRequests: getCustomRequests(), brand: getBrandSettings() };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'endra-backup-' + new Date().toISOString().split('T')[0] + '.json'; a.click(); URL.revokeObjectURL(url); showAlert('Data exported');
+    }
+    function importData(input) {
+      const file = input.files[0]; if (!file) return; const reader = new FileReader();
+      reader.onload = e => { try { const data = JSON.parse(e.target.result); if (data.products) saveProducts(data.products); if (data.content_en) saveContent('en', data.content_en); if (data.content_ru) saveContent('ru', data.content_ru); if (data.content_az) saveContent('az', data.content_az); if (data.logo) saveLogo(data.logo); if (data.images) localStorage.setItem('endra_images', JSON.stringify(data.images)); if (data.inquiries) localStorage.setItem('endra_inquiries', JSON.stringify(data.inquiries)); if (data.customRequests) localStorage.setItem('endra_custom_requests', JSON.stringify(data.customRequests)); if (data.brand) saveBrandSettings(data.brand); showAlert('Data imported'); refreshDashboard(); refreshBrand(); refreshImages(); } catch (err) { showAlert('Invalid file format'); } };
+      reader.readAsText(file);
+    }
+
+    // Init
+    document.getElementById('loginLogo').src = getLogo();
+    document.getElementById('sidebarLogo').src = getLogo();
+  </script>
+</body>
+</html>
