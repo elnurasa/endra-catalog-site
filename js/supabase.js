@@ -5,8 +5,8 @@
 
 // ─── Configuration ───
 // REPLACE THESE WITH YOUR SUPABASE PROJECT CREDENTIALS
-const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL = 'https://wnndysvrifhdvqgjqfkl.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_sPUlUIQ6sMQg1NbU8Sheyg_DfJr5qBt';
 
 // ─── Initialize Supabase Client ───
 let supabaseClient = null;
