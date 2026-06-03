@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Header -->
   <header class="header">
     <div class="header-inner">
       <div class="header-left">
@@ -39,7 +38,6 @@
     </div>
   </header>
 
-  <!-- Mobile Menu -->
   <div class="mobile-menu">
     <a href="catalog.html" class="nav-link" data-content="navCollection">Collection</a>
     <a href="about.html" class="nav-link" data-content="navStory">Our Story</a>
@@ -52,28 +50,18 @@
     </div>
   </div>
 
-  <!-- Cart Sidebar -->
   <div class="cart-overlay"></div>
   <div class="cart-sidebar">
-    <div class="cart-header">
-      <h3 data-content="cartTitle">Your Cart</h3>
-      <button class="cart-close">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+    <div class="cart-header"><h3 data-content="cartTitle">Your Cart</h3>
+      <button class="cart-close"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
-    <div class="cart-body">
-      <div class="cart-empty" data-content="cartEmpty">Your cart is empty</div>
-    </div>
+    <div class="cart-body"><div class="cart-empty" data-content="cartEmpty">Your cart is empty</div></div>
     <div class="cart-footer">
-      <div class="cart-total">
-        <span data-content="cartTotal">Total</span>
-        <span class="cart-total-price">$0.00</span>
-      </div>
+      <div class="cart-total"><span data-content="cartTotal">Total</span><span class="cart-total-price">$0.00</span></div>
       <button class="btn-gold" style="width:100%;" data-content="cartCheckout">Checkout</button>
     </div>
   </div>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="hero-bg" style="background-image:url('images/hero.jpg');transform:scale(1.1);"></div>
     <div class="hero-overlay"></div>
@@ -90,7 +78,6 @@
     </div>
   </section>
 
-  <!-- Featured Collection -->
   <section class="featured-section">
     <div class="container">
       <div class="featured-header reveal">
@@ -99,14 +86,14 @@
         <div class="divider" style="margin:20px auto 0;"></div>
         <p style="font-family:var(--font-body);font-size:0.9rem;color:var(--c-warm-gray);max-width:500px;margin:16px auto 0;line-height:1.7;" data-content="featuredDesc">Each piece in our curated collection has been chosen for its unique character and the story it carries.</p>
       </div>
-      <div class="featured-grid" id="featuredGrid"></div>
+      <div id="featuredLoading" style="text-align:center;padding:24px;font-family:var(--font-body);color:var(--c-stone);">Loading featured pieces...</div>
+      <div class="featured-grid hidden" id="featuredGrid"></div>
       <div class="featured-footer reveal">
         <a href="catalog.html" class="btn-gold-outline" data-content="featuredViewAll">View Full Collection</a>
       </div>
     </div>
   </section>
 
-  <!-- Story Section -->
   <section class="story-section">
     <div class="container">
       <div class="story-grid">
@@ -126,7 +113,6 @@
     </div>
   </section>
 
-  <!-- Custom Design CTA -->
   <section class="custom-cta" style="background-image:url('images/custom.jpg');" id="customImageWrap">
     <div class="custom-cta-overlay"></div>
     <div class="custom-cta-inner reveal">
@@ -137,7 +123,6 @@
     </div>
   </section>
 
-  <!-- Why Choose -->
   <section class="why-section">
     <div class="container">
       <div class="why-header reveal">
@@ -171,7 +156,6 @@
     </div>
   </section>
 
-  <!-- Social -->
   <section class="social-section">
     <div class="container">
       <div class="social-header reveal">
@@ -181,10 +165,10 @@
         <p style="font-family:var(--font-body);font-size:0.9rem;color:var(--c-warm-gray);max-width:500px;margin:16px auto 0;line-height:1.7;" data-content="socialDesc">Join our community for new collections, behind-the-scenes stories, and exclusive offers.</p>
       </div>
       <div class="social-grid reveal">
-        <div class="social-img"><img src="images/product-1.jpg" alt="Jewelry"></div>
-        <div class="social-img"><img src="images/product-2.jpg" alt="Jewelry"></div>
-        <div class="social-img"><img src="images/product-3.jpg" alt="Jewelry"></div>
-        <div class="social-img"><img src="images/product-4.jpg" alt="Jewelry"></div>
+        <div class="social-img"><img src="images/product-1.jpg" alt="Jewelry" loading="lazy"></div>
+        <div class="social-img"><img src="images/product-2.jpg" alt="Jewelry" loading="lazy"></div>
+        <div class="social-img"><img src="images/product-3.jpg" alt="Jewelry" loading="lazy"></div>
+        <div class="social-img"><img src="images/product-4.jpg" alt="Jewelry" loading="lazy"></div>
       </div>
       <div style="text-align:center;margin-top:40px;" class="reveal">
         <a href="contact.html" class="btn-gold-outline" data-content="socialCta">Get in Touch</a>
@@ -192,7 +176,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -233,23 +216,29 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/supabase.js"></script>
   <script src="js/app.js"></script>
   <script>
-    const products = getProducts();
-    const featuredProducts = products.slice(0, 4);
-    document.getElementById('featuredGrid').innerHTML = featuredProducts.map(renderFeaturedCard).join('');
-    const logo = getLogo();
-    document.getElementById('headerLogo').src = logo;
-    document.getElementById('footerLogo').src = logo;
-    const brand = getBrandSettings();
-    document.querySelectorAll('.header-brand-name').forEach(el => {
-      el.textContent = brand.name;
-      el.style.display = brand.showName ? 'inline' : 'none';
-    });
-    const images = getSiteImages();
-    if (images.hero) document.querySelector('.hero-bg').style.backgroundImage = "url('" + images.hero + "')";
-    if (images.about) document.getElementById('aboutImage').src = images.about;
-    if (images.custom) document.getElementById('customImageWrap').style.backgroundImage = "url('" + images.custom + "')";
+    (async function() {
+      const logo = getLogo();
+      document.getElementById('headerLogo').src = logo;
+      document.getElementById('footerLogo').src = logo;
+      const brand = getBrandSettings();
+      document.querySelectorAll('.header-brand-name').forEach(el => { el.textContent = brand.name; el.style.display = brand.showName ? 'inline' : 'none'; });
+      const images = getSiteImages();
+      if (images.hero) document.querySelector('.hero-bg').style.backgroundImage = "url('" + images.hero + "')";
+      if (images.about) document.getElementById('aboutImage').src = images.about;
+      if (images.custom) document.getElementById('customImageWrap').style.backgroundImage = "url('" + images.custom + "')";
+
+      // Load featured products from Supabase
+      const products = await getAllProducts(null);
+      document.getElementById('featuredLoading').classList.add('hidden');
+      document.getElementById('featuredGrid').classList.remove('hidden');
+      const featured = products.slice(0, 4);
+      document.getElementById('featuredGrid').innerHTML = featured.map(renderFeaturedCard).join('');
+      initScrollReveal();
+    })();
   </script>
 </body>
 </html>

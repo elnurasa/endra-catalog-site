@@ -64,7 +64,8 @@
 
   <section class="product-detail" style="padding-top:120px;">
     <div class="container">
-      <div class="product-detail-grid" id="productDetail"></div>
+      <div id="loadingMsg" style="text-align:center;padding:48px;font-family:var(--font-body);color:var(--c-stone);">Loading product...</div>
+      <div class="product-detail-grid hidden" id="productDetail"></div>
     </div>
   </section>
 
@@ -118,6 +119,8 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="js/supabase.js"></script>
   <script src="js/app.js"></script>
   <script>
     document.getElementById('headerLogo').src = getLogo();
@@ -126,17 +129,31 @@
     document.querySelectorAll('.header-brand-name').forEach(el => { el.textContent = brand.name; el.style.display = brand.showName ? 'inline' : 'none'; });
 
     const urlParams = new URLSearchParams(window.location.search);
-    const productId = parseInt(urlParams.get('id'));
-    const products = getProducts();
-    const product = products.find(p => p.id === productId);
+    const productId = urlParams.get('id');
 
-    if (!product) {
-      document.getElementById('productDetail').innerHTML = '<p>Product not found. <a href="catalog.html">Back to catalog</a></p>';
-    } else {
+    async function loadProduct() {
+      const loading = document.getElementById('loadingMsg');
+      const detail = document.getElementById('productDetail');
+
+      if (!productId) {
+        loading.innerHTML = '<p>Product not found. <a href="catalog.html">Back to catalog</a></p>';
+        return;
+      }
+
+      const product = await getProductById(productId);
+
+      loading.classList.add('hidden');
+      detail.classList.remove('hidden');
+
+      if (!product) {
+        detail.innerHTML = '<p>Product not found. <a href="catalog.html">Back to catalog</a></p>';
+        return;
+      }
+
       const statusClass = product.availability === 'in-stock' ? 'badge-instock' : product.availability === 'out-of-stock' ? 'badge-outstock' : 'badge-redesign';
       const statusKey = product.availability === 'in-stock' ? 'productStatusInstock' : product.availability === 'out-of-stock' ? 'productStatusOutstock' : 'productStatusRedesign';
 
-      document.getElementById('productDetail').innerHTML = `
+      detail.innerHTML = `
         <div class="product-detail-img reveal"><img src="${product.image}" alt="${product.name}"></div>
         <div class="product-detail-info reveal reveal-delay-1">
           <div class="breadcrumb">
@@ -148,12 +165,12 @@
           </div>
           <span class="product-card-badge ${statusClass}">${t(statusKey)}</span>
           <h1 class="product-detail-name">${product.name}</h1>
-          <div class="product-detail-meta"><span class="product-detail-price">$${product.price.toFixed(2)}</span></div>
-          <p class="product-detail-desc">${product.description}</p>
+          <div class="product-detail-meta"><span class="product-detail-price">$${parseFloat(product.price).toFixed(2)}</span></div>
+          <p class="product-detail-desc">${product.description || ''}</p>
           <div class="product-detail-box">
             <h4 data-content="productDetails">Details</h4>
-            <p><strong data-content="productMaterials">Materials:</strong> ${product.material}</p>
-            <p><strong data-content="productSize">Size:</strong> ${product.size}</p>
+            <p><strong data-content="productMaterials">Materials:</strong> ${product.material || ''}</p>
+            <p><strong data-content="productSize">Size:</strong> ${product.size || ''}</p>
             ${product.story ? `<p style="margin-top:8px;font-style:italic;">${product.story}</p>` : ''}
           </div>
           <div class="product-detail-box">
@@ -166,10 +183,16 @@
           </div>
         </div>`;
 
-      const related = products.filter(p => p.id !== product.id && p.category === product.category).slice(0, 3);
-      document.getElementById('relatedGrid').innerHTML = (related.length ? related : products.filter(p => p.id !== product.id).slice(0, 3)).map(renderProductCard).join('');
       applyContent();
+
+      // Load related products
+      const allProducts = await getAllProducts(null);
+      const related = allProducts.filter(p => p.id !== product.id && p.category === product.category).slice(0, 3);
+      document.getElementById('relatedGrid').innerHTML = (related.length ? related : allProducts.filter(p => p.id !== product.id).slice(0, 3)).map(renderProductCard).join('');
+      initScrollReveal();
     }
+
+    loadProduct();
   </script>
 </body>
 </html>
